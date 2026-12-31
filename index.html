@@ -3,302 +3,421 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anime Diva Salon 💗</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anime Dress-Up Studio 💗</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 15px;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  color: #754b83;
-  background: linear-gradient(135deg,#fbd5e5,#d9e7ff);
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:'Trebuchet MS',Arial,sans-serif;
+ text-align:center;
+ color:#75466f;
+ background:linear-gradient(135deg,#ffe0ef,#dcd9ff);
 }
-
-h1 { color: #bd65ad; }
-
-.game {
-  max-width: 950px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
+h1{color:#c34c9b;margin:18px 0 5px}
+.game{
+ max-width:1050px;
+ margin:auto;
+ padding:12px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
 }
-
-.panel {
-  background: #fff8fd;
-  border: 3px solid #eab9df;
-  border-radius: 20px;
-  padding: 15px;
+.panel{
+ background:#fff9fd;
+ border:3px solid #efb5db;
+ border-radius:20px;
+ padding:15px;
 }
-
-.customer-area {
-  background: #f7dce9;
-  border-radius: 15px;
-  height: 550px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
+.stage{
+ height:540px;
+ background:linear-gradient(160deg,#fce0f2,#d9e5ff);
+ border-radius:16px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
 }
-
-.customer {
-  position: relative;
-  height: 520px;
-  width: 260px;
+.girl{
+ width:280px;
+ height:470px;
+ position:relative;
 }
-
-.character {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  user-select: none;
-  pointer-events: none;
+.hairback{
+ position:absolute;
+ width:210px;height:290px;
+ left:35px;top:35px;
+ background:#7042a0;
+ border-radius:48% 48% 35% 35%;
+ z-index:1;
 }
-
-.accessory {
-  position: absolute;
-  top: 100px;
-  left: 100px;
-  font-size: 40px;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  z-index: 5;
-  transform-origin: center;
-  white-space: nowrap;
+.hairside{
+ position:absolute;
+ width:65px;height:230px;
+ background:#7042a0;
+ top:145px;
+ border-radius:40%;
+ z-index:4;
 }
-
-.accessory:active { cursor: grabbing; }
-
-.accessory.selected {
-  outline: 2px dashed #d65da8;
-  border-radius: 8px;
+.hairside.left{left:35px}
+.hairside.right{right:35px}
+.face{
+ position:absolute;
+ width:155px;height:190px;
+ left:62px;top:75px;
+ background:#ffcfb5;
+ border:3px solid #b77b78;
+ border-radius:45% 45% 48% 48%;
+ z-index:3;
 }
-
-.section {
-  background: #ffeff8;
-  padding: 10px;
-  margin: 12px 0;
-  border-radius: 12px;
+.fringe{
+ position:absolute;
+ width:160px;height:85px;
+ left:60px;top:62px;
+ background:#7042a0;
+ border-radius:55% 50% 40% 25%;
+ z-index:5;
+ clip-path:polygon(0 0,100% 0,100% 70%,85% 100%,72% 65%,60% 95%,48% 65%,35% 100%,22% 65%,10% 90%);
 }
-
-button {
-  border: none;
-  border-radius: 12px;
-  background: #e998ce;
-  color: white;
-  padding: 10px;
-  margin: 4px;
-  cursor: pointer;
-  font-weight: bold;
+.eye{
+ position:absolute;
+ top:165px;
+ width:32px;height:42px;
+ background:linear-gradient(#5541a5,#b5a5ff);
+ border:3px solid #553d59;
+ border-radius:50%;
+ z-index:6;
 }
-
-button:hover { background: #c96eae; }
-
-input[type=range] {
-  width: 90%;
-  accent-color: #d65da8;
+.eye:after{
+ content:"";
+ position:absolute;
+ width:10px;height:13px;
+ background:white;
+ border-radius:50%;
+ top:5px;left:5px;
 }
-
-#message {
-  min-height: 25px;
-  font-weight: bold;
+.eye.left{left:88px}
+.eye.right{right:88px}
+.blush{
+ position:absolute;
+ top:210px;
+ width:30px;height:12px;
+ background:#f58d9e;
+ opacity:.65;
+ border-radius:50%;
+ z-index:6;
 }
-
-@media(max-width:700px) {
-  .game { grid-template-columns: 1fr; }
+.blush.left{left:70px}
+.blush.right{right:70px}
+.mouth{
+ position:absolute;
+ top:226px;left:125px;
+ width:24px;height:13px;
+ border-bottom:3px solid #a94f69;
+ border-radius:50%;
+ z-index:7;
+}
+.neck{
+ position:absolute;
+ width:55px;height:65px;
+ top:235px;left:112px;
+ background:#ffcfb5;
+ z-index:2;
+}
+.body{
+ position:absolute;
+ width:180px;height:150px;
+ left:50px;top:270px;
+ background:#ff91c9;
+ border:3px solid #b66b9d;
+ border-radius:65px 65px 15px 15px;
+ z-index:2;
+}
+.collar{
+ position:absolute;
+ top:270px;left:92px;
+ width:95px;height:60px;
+ background:#fff;
+ clip-path:polygon(0 0,50% 40%,100% 0,75% 100%,50% 65%,25% 100%);
+ z-index:8;
+}
+.bow{
+ position:absolute;
+ top:305px;left:117px;
+ font-size:35px;
+ z-index:9;
+}
+.accessory{
+ position:absolute;
+ z-index:12;
+ top:40px;left:120px;
+ font-size:40px;
+ cursor:grab;
+ user-select:none;
+ touch-action:none;
+ white-space:nowrap;
+}
+.accessory.selected{outline:2px dashed #d64a9e}
+button{
+ border:0;
+ background:#e98bc3;
+ color:white;
+ border-radius:12px;
+ padding:10px 13px;
+ margin:4px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#c95a9d}
+.section{
+ background:#ffeff8;
+ border-radius:13px;
+ padding:10px;
+ margin:12px 0;
+}
+input[type=range]{width:90%;accent-color:#d34d9e}
+#message{min-height:22px;font-weight:bold}
+@media(max-width:720px){
+ .game{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
 
-<h1>🩵 Anime Diva Hair Salon 🩵</h1>
-<p>Give your cute anime customer a magical makeover!</p>
+<h1>💗 Anime Dress-Up Studio 💗</h1>
+<p>Design your dream anime girl!</p>
 
 <div class="game">
+<div class="panel">
+<h2>✨ Your Anime Girl ✨</h2>
+<div class="stage" id="stage">
+<div class="girl" id="girl">
+<div class="hairback" id="hairback"></div>
+<div class="hairside left" id="sideL"></div>
+<div class="hairside right" id="sideR"></div>
+<div class="neck"></div>
+<div class="face"></div>
+<div class="fringe" id="fringe"></div>
+<div class="eye left" id="eyeL"></div>
+<div class="eye right" id="eyeR"></div>
+<div class="blush left"></div>
+<div class="blush right"></div>
+<div class="mouth"></div>
+<div class="body" id="body"></div>
+<div class="collar" id="collar"></div>
+<div class="bow" id="bow">🎀</div>
+<div class="accessory" id="accessory"></div>
+</div>
+</div>
+<p id="message">Let's make a beautiful anime character!</p>
+<h3>⭐ Style points: <span id="points">0</span></h3>
+<button onclick="randomLook()">🎲 Random Look</button>
+<button onclick="resetGirl()">🔄 Reset</button>
+</div>
 
-  <div class="panel">
-    <h2>✨ Your Customer ✨</h2>
+<div class="panel">
+<h2>💇 Hairstyles</h2>
+<div class="section">
+<button onclick="hair('#7042a0')">💜 Purple</button>
+<button onclick="hair('#4b302b')">🤎 Brown</button>
+<button onclick="hair('#171522')">🖤 Black</button>
+<button onclick="hair('#f3c75b')">💛 Blonde</button>
+<button onclick="hair('#f18abf')">💗 Pink</button>
+<button onclick="hair('#64c9d7')">🩵 Aqua</button>
+<button onclick="hair('#e87554')">🧡 Ginger</button>
+<button onclick="hair('#8ebc72')">💚 Green</button>
+</div>
 
-    <div class="customer-area">
-      <div class="customer" id="customer">
-        <img class="character"
-             src="character.webp"
-             alt="Anime girl with aqua blue hair and sailor outfit"
-             draggable="false">
+<div class="section">
+<h3>Hair Styles</h3>
+<button onclick="hairstyle('long')">Long Hair</button>
+<button onclick="hairstyle('short')">Short Hair</button>
+<button onclick="hairstyle('curly')">Curly Hair</button>
+<button onclick="hairstyle('twin')">Twin Tails</button>
+</div>
 
-        <div class="accessory" id="accessory"></div>
-      </div>
-    </div>
+<h2>👀 Anime Eyes</h2>
+<div class="section">
+<button onclick="eyes('#5541a5')">💜 Purple</button>
+<button onclick="eyes('#438bd5')">💙 Blue</button>
+<button onclick="eyes('#45a879')">💚 Green</button>
+<button onclick="eyes('#7a4b30')">🤎 Brown</button>
+<button onclick="eyes('#df70a9')">💗 Pink</button>
+</div>
 
-    <p id="message">Welcome to your anime salon! 💗</p>
-    <h3>⭐ Salon Stars: <span id="stars">0</span></h3>
-    <button onclick="finish()">🌟 Finish Makeover</button>
-    <button onclick="resetGame()">🔄 Reset</button>
-  </div>
+<h2>👗 Outfits</h2>
+<div class="section">
+<button onclick="clothes('#ff91c9')">💗 Pink</button>
+<button onclick="clothes('#9582e9')">💜 Purple</button>
+<button onclick="clothes('#76c9e8')">💙 Blue</button>
+<button onclick="clothes('#f5d66e')">💛 Yellow</button>
+<button onclick="clothes('#a0d6a2')">💚 Green</button>
+<button onclick="clothes('#ffffff')">🤍 White</button>
+<button onclick="clothes('#33334f')">🖤 Dark</button>
+</div>
 
-  <div class="panel">
-    <h2>🎀 Accessories</h2>
+<h2>🎀 Accessories</h2>
+<div class="section">
+<button onclick="add('🎀')">Bow</button>
+<button onclick="add('👑')">Crown</button>
+<button onclick="add('🌸')">Flower</button>
+<button onclick="add('🦋')">Butterfly</button>
+<button onclick="add('💎')">Diamond</button>
+<button onclick="add('👓')">Glasses</button>
+<button onclick="add('⭐')">Star</button>
+<button onclick="add('🐱')">Cat Ears</button>
+<button onclick="add('✨')">Sparkles</button>
+<button onclick="add('🌷')">Tulip</button>
+</div>
 
-    <div class="section">
-      <button onclick="addAccessory('🎀')">Bow</button>
-      <button onclick="addAccessory('👑')">Crown</button>
-      <button onclick="addAccessory('🌸')">Flower</button>
-      <button onclick="addAccessory('⭐')">Star</button>
-      <button onclick="addAccessory('🦋')">Butterfly</button>
-      <button onclick="addAccessory('💎')">Diamond</button>
-      <button onclick="addAccessory('🩵')">Blue Heart</button>
-      <button onclick="addAccessory('✨')">Sparkles</button>
-    </div>
+<div class="section">
+<h3>Accessory Size</h3>
+<input id="size" type="range" min="15" max="110" value="40"
+oninput="resizeItem(this.value)">
+<h3>Rotation</h3>
+<input id="rotation" type="range" min="-180" max="180" value="0"
+oninput="rotateItem(this.value)">
+<button onclick="removeItem()">🗑️ Remove</button>
+</div>
 
-    <h2>📏 Accessory Size</h2>
-    <div class="section">
-      <input id="size" type="range"
-             min="15" max="100" value="40"
-             oninput="resizeAccessory(this.value)">
-      <p id="sizeText">40 px</p>
-    </div>
-
-    <h2>🔄 Accessory Rotation</h2>
-    <div class="section">
-      <input id="rotation" type="range"
-             min="-180" max="180" value="0"
-             oninput="rotateAccessory(this.value)">
-      <p id="rotationText">0°</p>
-    </div>
-
-    <div class="section">
-      <h3>💇 Salon Tools</h3>
-      <button onclick="styleMessage('Haircut ✂️')">✂️ Haircut</button>
-      <button onclick="styleMessage('Hair combed 🪮')">🪮 Comb</button>
-      <button onclick="styleMessage('Hair washed 🧴')">🧴 Wash</button>
-      <button onclick="styleMessage('Hair curled 🌀')">🌀 Curl</button>
-      <button onclick="styleMessage('Hair straightened 💫')">💫 Straighten</button>
-    </div>
-
-    <button onclick="removeAccessory()">🗑️ Remove Accessory</button>
-  </div>
-
+<h2>🌈 Backgrounds</h2>
+<div class="section">
+<button onclick="bg('#fce0f2')">🌸 Pink</button>
+<button onclick="bg('#d9e5ff')">🩵 Blue</button>
+<button onclick="bg('#e7d8ff')">💜 Purple</button>
+<button onclick="bg('#fff0c9')">🌼 Yellow</button>
+</div>
+</div>
 </div>
 
 <script>
-const accessory = document.getElementById("accessory");
-const customer = document.getElementById("customer");
+const girl=document.getElementById('girl');
+const hairback=document.getElementById('hairback');
+const fringe=document.getElementById('fringe');
+const sideL=document.getElementById('sideL');
+const sideR=document.getElementById('sideR');
+const body=document.getElementById('body');
+const accessory=document.getElementById('accessory');
+const stage=document.getElementById('stage');
+let points=0,dragging=false,dx=0,dy=0;
 
-let stars = 0;
-let dragging = false;
-let offsetX = 0;
-let offsetY = 0;
-
-function message(text) {
-  document.getElementById("message").textContent = text;
+function say(t){
+ document.getElementById('message').textContent=t;
 }
-
-function addStar() {
-  stars++;
-  document.getElementById("stars").textContent = stars;
+function score(){
+ points++;
+ document.getElementById('points').textContent=points;
 }
-
-function addAccessory(item) {
-  accessory.textContent = item;
-  accessory.style.left = "100px";
-  accessory.style.top = "100px";
-  accessory.style.fontSize = "40px";
-  accessory.style.transform = "rotate(0deg)";
-  accessory.classList.add("selected");
-
-  document.getElementById("size").value = 40;
-  document.getElementById("rotation").value = 0;
-  document.getElementById("sizeText").textContent = "40 px";
-  document.getElementById("rotationText").textContent = "0°";
-
-  message("🎀 Drag your accessory wherever you like!");
-  addStar();
+function hair(c){
+ [hairback,fringe,sideL,sideR].forEach(x=>x.style.background=c);
+ say('✨ New hair colour!');
+ score();
 }
-
-function resizeAccessory(size) {
-  accessory.style.fontSize = size + "px";
-  document.getElementById("sizeText").textContent = size + " px";
+function clothes(c){
+ body.style.background=c;
+ say('👗 Outfit changed!');
+ score();
 }
-
-function rotateAccessory(degrees) {
-  accessory.style.transform = "rotate(" + degrees + "deg)";
-  document.getElementById("rotationText").textContent = degrees + "°";
+function eyes(c){
+ document.getElementById('eyeL').style.background=c;
+ document.getElementById('eyeR').style.background=c;
+ say('👀 Beautiful anime eyes!');
+ score();
 }
-
-function removeAccessory() {
-  accessory.textContent = "";
-  accessory.classList.remove("selected");
-  message("Accessory removed!");
+function hairstyle(s){
+ if(s==='long'){
+  hairback.style.height='290px';
+  sideL.style.height=sideR.style.height='230px';
+  sideL.style.width=sideR.style.width='65px';
+ }else if(s==='short'){
+  hairback.style.height='190px';
+  sideL.style.height=sideR.style.height='140px';
+ }else if(s==='curly'){
+  hairback.style.borderRadius='45% 45% 50% 50%';
+  sideL.style.borderRadius=sideR.style.borderRadius='50%';
+  sideL.style.width=sideR.style.width='75px';
+ }else{
+  hairback.style.height='230px';
+  sideL.style.height=sideR.style.height='210px';
+  sideL.style.width=sideR.style.width='75px';
+  sideL.style.borderRadius=sideR.style.borderRadius='50%';
+ }
+ say('💇 Hairstyle updated!');
+ score();
 }
-
-accessory.addEventListener("pointerdown", event => {
-  if (!accessory.textContent) return;
-
-  event.preventDefault();
-  event.stopPropagation();
-
-  dragging = true;
-
-  const rect = accessory.getBoundingClientRect();
-  offsetX = event.clientX - rect.left;
-  offsetY = event.clientY - rect.top;
-
-  accessory.setPointerCapture(event.pointerId);
+function add(item){
+ accessory.textContent=item;
+ accessory.style.left='120px';
+ accessory.style.top='40px';
+ accessory.style.fontSize='40px';
+ accessory.style.transform='rotate(0deg)';
+ accessory.classList.add('selected');
+ document.getElementById('size').value=40;
+ document.getElementById('rotation').value=0;
+ say('🎀 Drag your accessory around!');
+ score();
+}
+function resizeItem(v){
+ accessory.style.fontSize=v+'px';
+}
+function rotateItem(v){
+ accessory.style.transform='rotate('+v+'deg)';
+}
+function removeItem(){
+ accessory.textContent='';
+ accessory.classList.remove('selected');
+ say('Accessory removed!');
+}
+function bg(c){
+ stage.style.background=c;
+ score();
+}
+accessory.addEventListener('pointerdown',e=>{
+ if(!accessory.textContent)return;
+ e.preventDefault();
+ e.stopPropagation();
+ dragging=true;
+ const r=accessory.getBoundingClientRect();
+ dx=e.clientX-r.left;
+ dy=e.clientY-r.top;
+ accessory.setPointerCapture(e.pointerId);
 });
-
-accessory.addEventListener("pointermove", event => {
-  if (!dragging) return;
-
-  const parent = customer.getBoundingClientRect();
-
-  let x = event.clientX - parent.left - offsetX;
-  let y = event.clientY - parent.top - offsetY;
-
-  x = Math.max(0, Math.min(x, customer.clientWidth - accessory.offsetWidth));
-  y = Math.max(0, Math.min(y, customer.clientHeight - accessory.offsetHeight));
-
-  accessory.style.left = x + "px";
-  accessory.style.top = y + "px";
+accessory.addEventListener('pointermove',e=>{
+ if(!dragging)return;
+ const r=girl.getBoundingClientRect();
+ let x=e.clientX-r.left-dx;
+ let y=e.clientY-r.top-dy;
+ x=Math.max(0,Math.min(x,girl.clientWidth-accessory.offsetWidth));
+ y=Math.max(0,Math.min(y,girl.clientHeight-accessory.offsetHeight));
+ accessory.style.left=x+'px';
+ accessory.style.top=y+'px';
 });
+function stop(){dragging=false}
+accessory.addEventListener('pointerup',stop);
+accessory.addEventListener('pointercancel',stop);
+accessory.addEventListener('lostpointercapture',stop);
 
-function stopDragging() {
-  dragging = false;
+function randomLook(){
+ const colours=['#7042a0','#4b302b','#171522','#f3c75b','#f18abf','#64c9d7'];
+ const outfits=['#ff91c9','#9582e9','#76c9e8','#f5d66e','#a0d6a2'];
+ hair(colours[Math.floor(Math.random()*colours.length)]);
+ clothes(outfits[Math.floor(Math.random()*outfits.length)]);
+ hairstyle(['long','short','curly','twin'][Math.floor(Math.random()*4)]);
+ say('🎉 Surprise! Your new anime look is ready!');
 }
-
-accessory.addEventListener("pointerup", stopDragging);
-accessory.addEventListener("pointercancel", stopDragging);
-accessory.addEventListener("lostpointercapture", stopDragging);
-
-function styleMessage(text) {
-  message(text + " Your customer looks adorable!");
-  addStar();
-}
-
-function finish() {
-  message("🌟 Amazing makeover! You earned " + stars + " stars!");
-}
-
-function resetGame() {
-  stars = 0;
-  document.getElementById("stars").textContent = "0";
-  removeAccessory();
-
-  document.getElementById("size").value = 40;
-  document.getElementById("rotation").value = 0;
-  document.getElementById("sizeText").textContent = "40 px";
-  document.getElementById("rotationText").textContent = "0°";
-
-  accessory.style.left = "100px";
-  accessory.style.top = "100px";
-
-  message("Welcome back to your anime salon! 🩵");
+function resetGirl(){
+ points=0;
+ document.getElementById('points').textContent=0;
+ hair('#7042a0');
+ clothes('#ff91c9');
+ eyes('#5541a5');
+ hairstyle('long');
+ removeItem();
+ stage.style.background='linear-gradient(160deg,#fce0f2,#d9e5ff)';
+ say('💗 Your anime girl is ready for a new look!');
+ points=0;
+ document.getElementById('points').textContent=0;
 }
 </script>
-
 </body>
 </html>
