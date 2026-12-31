@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diva Hair Salon Deluxe</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffd6e7, #e6d5ff);
+  color: #633b62;
+  text-align: center;
+}
+
+h1 {
+  margin: 18px 0 5px;
+  color: #b52d83;
+  font-size: 34px;
+}
+
+.subtitle {
+  margin: 5px 0 15px;
+}
+
+.game {
+  width: min(1000px, 96%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  padding-bottom: 30px;
+}
+
+.panel {
+  background: #fff7fc;
+  border: 3px solid #f5a8d2;
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 5px 15px #a95b8a30;
+}
+
+.customer-area {
+  min-height: 490px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffe8f4;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.customer {
+  position: relative;
+  width: 300px;
+  height: 390px;
+  touch-action: manipulation;
+}
+
+.body {
+  position: absolute;
+  width: 180px;
+  height: 145px;
+  background: #ff9bc5;
+  border-radius: 90px 90px 20px 20px;
+  left: 60px;
+  bottom: 0;
+  border: 3px solid #a94c79;
+  z-index: 1;
+}
+
+.neck {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  background: #f5bd91;
+  left: 118px;
+  top: 250px;
+  z-index: 2;
+}
+
+.face {
+  position: absolute;
+  width: 155px;
+  height: 190px;
+  background: #ffd0a8;
+  border: 3px solid #9e5c55;
+  border-radius: 48% 48% 45% 45%;
+  left: 72px;
+  top: 85px;
+  z-index: 4;
+}
+
+.ear {
+  position: absolute;
+  width: 28px;
+  height: 42px;
+  background: #f5bd91;
+  border: 2px solid #9e5c55;
+  border-radius: 50%;
+  top: 165px;
+  z-index: 3;
+}
+
+.ear.left { left: 57px; }
+.ear.right { right: 57px; }
+
+.hair-back {
+  position: absolute;
+  width: 190px;
+  height: 245px;
+  left: 55px;
+  top: 48px;
+  background: #6b351d;
+  border-radius: 48% 48% 35% 35%;
+  z-index: 3;
+}
+
+.fringe {
+  position: absolute;
+  width: 155px;
+  height: 65px;
+  left: 72px;
+  top: 82px;
+  background: #6b351d;
+  border-radius: 50% 50% 35% 35%;
+  z-index: 5;
+}
+
+.eye {
+  position: absolute;
+  width: 13px;
+  height: 17px;
+  background: #44252a;
+  border-radius: 50%;
+  top: 165px;
+  z-index: 6;
+}
+
+.eye.left { left: 105px; }
+.eye.right { right: 105px; }
+
+.nose {
+  position: absolute;
+  left: 143px;
+  top: 175px;
+  width: 14px;
+  height: 22px;
+  border-right: 2px solid #c98575;
+  border-bottom: 2px solid #c98575;
+  border-radius: 50%;
+  z-index: 6;
+}
+
+.mouth {
+  position: absolute;
+  left: 127px;
+  top: 215px;
+  width: 45px;
+  height: 17px;
+  border-bottom: 4px solid #b94f69;
+  border-radius: 50%;
+  z-index: 6;
+}
+
+.accessory {
+  position: absolute;
+  left: 110px;
+  top: 20px;
+  z-index: 10;
+  font-size: 40px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transform-origin: center;
+  white-space: nowrap;
+}
+
+.accessory:active {
+  cursor: grabbing;
+}
+
+.accessory.selected {
+  outline: 2px dashed #e34caa;
+  border-radius: 8px;
+}
+
+.controls h2 {
+  margin-top: 5px;
+  color: #bd368c;
+}
+
+.section {
+  margin: 13px 0;
+  padding: 10px;
+  background: #ffedf7;
+  border-radius: 12px;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 13px;
+  margin: 4px;
+  background: #ef83bd;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .15s;
+}
+
+button:hover {
+  background: #d94d9d;
+  transform: scale(1.04);
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+input[type="range"] {
+  width: 90%;
+  accent-color: #d94d9d;
+}
+
+#message {
+  font-weight: bold;
+  color: #a42d7c;
+  min-height: 22px;
+}
+
+#stars {
+  font-size: 22px;
+  color: #e8a000;
+}
+
+#progress {
+  width: 100%;
+  height: 13px;
+  background: #f5c9df;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#progressFill {
+  height: 100%;
+  width: 0%;
+  background: #df64aa;
+  transition: .3s;
+}
+
+@media(max-width: 700px) {
+  .game {
+    grid-template-columns: 1fr;
+  }
+  .customer-area {
+    min-height: 440px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Diva Hair Salon Deluxe 💖</h1>
+<p class="subtitle">Give your customer a fabulous makeover!</p>
+
+<div class="game">
+
+  <div class="panel">
+    <h2>✨ Your Customer ✨</h2>
+
+    <div class="customer-area">
+      <div class="customer" id="customer">
+
+        <div class="hair-back" id="hairBack"></div>
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="body" id="outfit"></div>
+        <div class="neck"></div>
+        <div class="face"></div>
+        <div class="fringe" id="fringe"></div>
+
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="nose"></div>
+        <div class="mouth"></div>
+
+        <div class="accessory" id="accessory"></div>
+
+      </div>
+    </div>
+
+    <p id="message">Welcome to your salon! Choose a styling tool.</p>
+
+    <h3>⭐ Salon Stars: <span id="stars">0</span></h3>
+
+    <div id="progress">
+      <div id="progressFill"></div>
+    </div>
+
+    <br>
+    <button onclick="finishMakeover()">🌟 Finish Makeover</button>
+    <button onclick="newCustomer()">👩 New Customer</button>
+    <button onclick="resetGame()">🔄 Reset</button>
+  </div>
+
+  <div class="panel controls">
+    <h2>💇 Hair Styling</h2>
+
+    <div class="section">
+      <button onclick="selectTool('cut')">✂️ Haircut</button>
+      <button onclick="selectTool('comb')">🪮 Comb</button>
+      <button onclick="selectTool('wash')">🧴 Wash</button>
+      <button onclick="selectTool('dry')">💨 Dryer</button>
+      <button onclick="selectTool('curl')">🌀 Curl</button>
+      <button onclick="selectTool('straight')">📏 Straighten</button>
+    </div>
+
+    <div class="section">
+      <h3>🎨 Hair Colours</h3>
+      <button onclick="changeHair('#6b351d')">🤎 Brown</button>
+      <button onclick="changeHair('#17121c')">🖤 Black</button>
+      <button onclick="changeHair('#e8b84d')">💛 Blonde</button>
+      <button onclick="changeHair('#d94d83')">💗 Pink</button>
+      <button onclick="changeHair('#8b55c5')">💜 Purple</button>
+      <button onclick="changeHair('#4386d5')">💙 Blue</button>
+      <button onclick="changeHair('#d65b40')">🧡 Ginger</button>
+    </div>
+
+    <div class="section">
+      <h3>🎀 Accessories</h3>
+      <button onclick="accessorise('🎀')">🎀 Bow</button>
+      <button onclick="accessorise('👑')">👑 Crown</button>
+      <button onclick="accessorise('🌸')">🌸 Flower</button>
+      <button onclick="accessorise('⭐')">⭐ Star</button>
+      <button onclick="accessorise('🦋')">🦋 Butterfly</button>
+      <button onclick="accessorise('💎')">💎 Diamond</button>
+      <button onclick="accessorise('🌺')">🌺 Hibiscus</button>
+      <button onclick="accessorise('✨')">✨ Sparkles</button>
+
+      <p><b>Move:</b> Drag the accessory around the customer.</p>
+
+      <p>Accessory size: <span id="sizeText">40</span> px</p>
+      <input id="accessorySize" type="range"
+        min="15" max="100" value="40"
+        oninput="resizeAccessory(this.value)">
+
+      <p>Rotation: <span id="rotationText">0</span>°</p>
+      <input id="accessoryRotation" type="range"
+        min="-180" max="180" value="0"
+        oninput="rotateAccessory(this.value)">
+
+      <br>
+      <button onclick="removeAccessory()">🗑️ Remove Accessory</button>
+    </div>
+
+    <div class="section">
+      <h3>👗 Outfit Colours</h3>
+      <button onclick="changeOutfit('#ff9bc5')">💗 Pink</button>
+      <button onclick="changeOutfit('#9b83ed')">💜 Purple</button>
+      <button onclick="changeOutfit('#80c8f0')">💙 Blue</button>
+      <button onclick="changeOutfit('#ffdc70')">💛 Yellow</button>
+      <button onclick="changeOutfit('#8bd6a2')">💚 Green</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const customer = document.getElementById("customer");
+const hairBack = document.getElementById("hairBack");
+const fringe = document.getElementById("fringe");
+const outfit = document.getElementById("outfit");
+const accessory = document.getElementById("accessory");
+
+let stars = 0;
+let progress = 0;
+let selectedTool = "";
+let dragging = false;
+let dragOffsetX = 0;
+let dragOffsetY = 0;
+let hairColour = "#6b351d";
+
+function say(message) {
+  document.getElementById("message").textContent = message;
+}
+
+function addStar() {
+  stars++;
+  progress = Math.min(100, progress + 15);
+
+  document.getElementById("stars").textContent = stars;
+  document.getElementById("progressFill").style.width = progress + "%";
+}
+
+function selectTool(tool) {
+  selectedTool = tool;
+
+  const messages = {
+    cut: "Click the hair to give your customer a haircut!",
+    comb: "Click the hair to comb it!",
+    wash: "Click the hair to wash it!",
+    dry: "Click the hair to dry it!",
+    curl: "Click the hair to curl it!",
+    straight: "Click the hair to straighten it!"
+  };
+
+  say(messages[tool]);
+}
+
+customer.addEventListener("click", function(event) {
+  if (event.target === accessory) return;
+  if (!selectedTool) return;
+
+  switch (selectedTool) {
+    case "cut":
+      hairBack.style.height = "190px";
+      fringe.style.height = "45px";
+      say("✂️ Beautiful haircut!");
+      break;
+
+    case "comb":
+      fringe.style.borderRadius = "20% 20% 45% 45%";
+      say("🪮 Hair neatly combed!");
+      break;
+
+    case "wash":
+      say("🧴 Hair washed and sparkling clean!");
+      break;
+
+    case "dry":
+      say("💨 Hair dried and fluffy!");
+      break;
+
+    case "curl":
+      hairBack.style.borderRadius = "45% 45% 25% 25%";
+      say("🌀 Gorgeous curls!");
+      break;
+
+    case "straight":
+      hairBack.style.borderRadius = "35% 35% 15% 15%";
+      fringe.style.borderRadius = "20% 20% 10% 10%";
+      say("📏 Lovely straight hair!");
+      break;
+  }
+
+  addStar();
+  selectedTool = "";
+});
+
+function changeHair(colour) {
+  hairColour = colour;
+  hairBack.style.background = colour;
+  fringe.style.background = colour;
+  say("🎨 New hair colour!");
+  addStar();
+}
+
+function changeOutfit(colour) {
+  outfit.style.background = colour;
+  say("👗 Fabulous new outfit!");
+  addStar();
+}
+
+function accessorise(item) {
+  accessory.textContent = item;
+  accessory.style.left = "110px";
+  accessory.style.top = "20px";
+  accessory.style.fontSize = "40px";
+  accessory.style.transform = "rotate(0deg)";
+  accessory.classList.add("selected");
+
+  document.getElementById("accessorySize").value = 40;
+  document.getElementById("accessoryRotation").value = 0;
+  document.getElementById("sizeText").textContent = 40;
+  document.getElementById("rotationText").textContent = 0;
+
+  say("🎀 Accessory added! Drag it anywhere!");
+  addStar();
+}
+
+function resizeAccessory(size) {
+  accessory.style.fontSize = size + "px";
+  document.getElementById("sizeText").textContent = size;
+}
+
+function rotateAccessory(degrees) {
+  accessory.style.transform = "rotate(" + degrees + "deg)";
+  document.getElementById("rotationText").textContent = degrees;
+}
+
+function removeAccessory() {
+  accessory.textContent = "";
+  accessory.classList.remove("selected");
+  say("Accessory removed!");
+}
+
+accessory.addEventListener("pointerdown", function(event) {
+  if (!accessory.textContent) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  dragging = true;
+  accessory.classList.add("selected");
+
+  const accessoryRect = accessory.getBoundingClientRect();
+
+  dragOffsetX = event.clientX - accessoryRect.left;
+  dragOffsetY = event.clientY - accessoryRect.top;
+
+  accessory.setPointerCapture(event.pointerId);
+});
+
+accessory.addEventListener("pointermove", function(event) {
+  if (!dragging) return;
+
+  event.preventDefault();
+
+  const customerRect = customer.getBoundingClientRect();
+
+  let x = event.clientX - customerRect.left - dragOffsetX;
+  let y = event.clientY - customerRect.top - dragOffsetY;
+
+  const maxX = customer.clientWidth - accessory.offsetWidth;
+  const maxY = customer.clientHeight - accessory.offsetHeight;
+
+  x = Math.max(0, Math.min(x, maxX));
+  y = Math.max(0, Math.min(y, maxY));
+
+  accessory.style.left = x + "px";
+  accessory.style.top = y + "px";
+});
+
+function stopDragging() {
+  dragging = false;
+}
+
+accessory.addEventListener("pointerup", stopDragging);
+accessory.addEventListener("pointercancel", stopDragging);
+accessory.addEventListener("lostpointercapture", stopDragging);
+
+function finishMakeover() {
+  if (progress < 30) {
+    say("Keep styling your customer before finishing!");
+    return;
+  }
+
+  say("🌟 AMAZING! Your customer looks fabulous! You earned " +
+      stars + " salon stars!");
+}
+
+function resetGame() {
+  stars = 0;
+  progress = 0;
+  selectedTool = "";
+
+  document.getElementById("stars").textContent = "0";
+  document.getElementById("progressFill").style.width = "0%";
+
+  hairBack.style.height = "245px";
+  hairBack.style.borderRadius = "48% 48% 35% 35%";
+  fringe.style.height = "65px";
+  fringe.style.borderRadius = "50% 50% 35% 35%";
+
+  hairBack.style.background = "#6b351d";
+  fringe.style.background = "#6b351d";
+  outfit.style.background = "#ff9bc5";
+
+  removeAccessory();
+  accessory.style.left = "110px";
+  accessory.style.top = "20px";
+
+  document.getElementById("accessorySize").value = 40;
+  document.getElementById("accessoryRotation").value = 0;
+  document.getElementById("sizeText").textContent = 40;
+  document.getElementById("rotationText").textContent = 0;
+
+  say("Your salon is ready for a new makeover!");
+}
+
+function newCustomer() {
+  resetGame();
+  say("👩 A new customer has arrived! Give them a makeover!");
+}
+</script>
+
+</body>
+</html>
