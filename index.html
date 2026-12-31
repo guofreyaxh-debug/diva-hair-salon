@@ -3,242 +3,172 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anime Dress-Up Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime Princess Hair Studio</title>
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:'Trebuchet MS',sans-serif;
-  background:linear-gradient(135deg,#ffe3f3,#e8dcff,#dff5ff);
-  color:#674b83;
-  text-align:center;
+ margin:0;text-align:center;font-family:'Trebuchet MS',sans-serif;
+ background:linear-gradient(135deg,#ffe3f2,#e7dcff,#dff4ff);
+ color:#704c8c;
 }
 header{padding:22px 10px 8px}
 h1{margin:0;color:#a45bc4;font-size:32px}
-.subtitle{margin:7px;color:#9879ad}
-.game{
-  display:flex;
-  justify-content:center;
-  align-items:flex-start;
-  flex-wrap:wrap;
-  gap:25px;
-  padding:15px;
-}
+.game{display:flex;justify-content:center;align-items:flex-start;gap:20px;flex-wrap:wrap;padding:15px}
 .panel{
-  background:#ffffffd9;
-  border:2px solid #f4d6f4;
-  border-radius:22px;
-  padding:18px;
-  width:270px;
-  box-shadow:0 8px 20px #b98acb33;
+ width:260px;background:#ffffffdf;border:2px solid #f2d5f4;
+ border-radius:22px;padding:16px;box-shadow:0 8px 20px #9775aa30;
 }
-.panel h2{font-size:19px;margin:5px 0 15px}
+.panel h2{font-size:19px}
 button{
-  border:0;
-  border-radius:13px;
-  padding:10px 13px;
-  margin:4px;
-  background:#f4d7ff;
-  color:#714b91;
-  font-weight:bold;
-  cursor:pointer;
-  transition:.2s;
+ border:0;border-radius:13px;padding:10px 12px;margin:4px;
+ background:#f1d7ff;color:#704c8c;font-weight:bold;cursor:pointer;
 }
-button:hover{transform:scale(1.06);background:#e8c2fa}
-button:active{transform:scale(.96)}
-.swatches{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:10px}
-.swatch{
-  width:31px;height:31px;border-radius:50%;
-  border:3px solid white;box-shadow:0 1px 5px #999;
-  cursor:pointer;
-}
+button:hover{background:#e4bdf7;transform:scale(1.04)}
+.swatches{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.swatch{width:30px;height:30px;border-radius:50%;border:3px solid white;box-shadow:0 1px 5px #aaa;cursor:pointer}
 .stage{
-  width:360px;height:520px;
-  position:relative;
-  overflow:hidden;
-  border-radius:25px;
-  border:4px solid white;
-  background:linear-gradient(#d9c9ff,#fff0fa);
-  box-shadow:0 10px 25px #9775aa44;
-  transition:background .3s;
+ width:360px;height:520px;position:relative;overflow:hidden;
+ border-radius:25px;border:4px solid white;
+ background:linear-gradient(#d9c9ff,#fff0fa);
+ box-shadow:0 10px 25px #9775aa44;
 }
-.floor{
-  position:absolute;bottom:0;width:100%;height:85px;
-  background:#ffffff55;border-radius:50% 50% 0 0;
-}
-.character{
-  position:absolute;width:245px;height:440px;
-  left:57px;top:45px;
-}
+.floor{position:absolute;bottom:0;width:100%;height:80px;background:#ffffff55;border-radius:50% 50% 0 0}
+.character{position:absolute;width:260px;height:450px;left:50px;top:35px}
+
+/* BIG LAYERED HAIR */
 .hairback{
-  position:absolute;
-  width:220px;height:320px;
-  left:12px;top:12px;
-  border-radius:48% 48% 42% 42%;
-  background:linear-gradient(100deg,#563078,#a46bd0 38%,#63358f 75%,#40245f);
-  box-shadow:inset -12px 0 20px #39205255;
+ position:absolute;z-index:1;
+ left:8px;top:5px;width:244px;height:360px;
+ border-radius:48% 48% 42% 42%;
+ background:linear-gradient(90deg,#45235f,#75419c 18%,#c18be5 38%,#854cac 58%,#54296f 82%,#3c2055);
+ box-shadow:inset 12px 0 22px #ffffff18,inset -15px 0 20px #25113955;
+}
+.hairback:before,.hairback:after{
+ content:"";position:absolute;top:115px;width:64px;height:250px;
+ background:inherit;
 }
 .hairback:before{
-  content:"";
-  position:absolute;left:-8px;top:120px;
-  width:45px;height:205px;
-  background:inherit;border-radius:40% 20% 70% 60%;
-  transform:rotate(5deg);
+ left:-12px;border-radius:70% 20% 65% 50%;
+ transform:rotate(5deg);
 }
 .hairback:after{
-  content:"";
-  position:absolute;right:-8px;top:115px;
-  width:48px;height:210px;
-  background:inherit;border-radius:20% 40% 60% 70%;
-  transform:rotate(-6deg);
+ right:-12px;border-radius:20% 70% 50% 65%;
+ transform:rotate(-5deg);
 }
-.ear{
-  position:absolute;top:105px;width:27px;height:40px;
-  background:#ffd2c8;border-radius:50%;
-  z-index:2;
+.hair-strand{
+ position:absolute;z-index:2;top:130px;width:13px;height:210px;
+ border-radius:50%;opacity:.5;
+ background:linear-gradient(90deg,transparent,#fff8,transparent);
+ pointer-events:none;
 }
-.ear.left{left:30px}.ear.right{right:30px}
+.strand1{left:28px;transform:rotate(7deg)}
+.strand2{left:48px;top:160px;height:180px;transform:rotate(9deg)}
+.strand3{right:30px;transform:rotate(-7deg)}
+.strand4{right:50px;top:155px;height:180px;transform:rotate(-9deg)}
+
+.ear{position:absolute;z-index:3;top:110px;width:27px;height:40px;background:#ffd2c8;border-radius:50%}
+.ear.left{left:31px}.ear.right{right:31px}
+.neck{position:absolute;z-index:2;top:218px;left:108px;width:42px;height:55px;background:#ffd0c7}
 .face{
-  position:absolute;left:48px;top:58px;
-  width:150px;height:180px;
-  background:linear-gradient(110deg,#ffe1d8,#ffc9c3);
-  border-radius:46% 46% 48% 48%;
-  z-index:3;
-  box-shadow:inset 0 -8px 12px #e99b9b22;
+ position:absolute;z-index:3;left:55px;top:58px;width:150px;height:180px;
+ background:linear-gradient(110deg,#ffe1d8,#ffc9c3);
+ border-radius:46% 46% 48% 48%;
+ box-shadow:inset 0 -8px 12px #e99b9b22;
 }
+
+/* CURTAIN BANGS */
 .fringe{
-  position:absolute;z-index:5;
-  left:36px;top:27px;width:174px;height:100px;
-  background:linear-gradient(110deg,#75419c,#c08be5 45%,#714093);
-  border-radius:55% 55% 40% 30%;
-  clip-path:polygon(0 0,100% 0,98% 58%,85% 82%,77% 48%,66% 100%,55% 58%,43% 93%,32% 52%,19% 85%,10% 57%);
+ position:absolute;z-index:6;left:38px;top:20px;
+ width:184px;height:112px;
+ background:linear-gradient(110deg,#583078,#a96fd0 35%,#d3a3ed 48%,#995dc0 68%,#563071);
+ border-radius:65% 65% 35% 35%;
+ clip-path:polygon(0 0,100% 0,98% 48%,94% 70%,85% 85%,78% 53%,68% 96%,56% 60%,47% 89%,37% 55%,25% 90%,16% 57%,7% 80%);
 }
-.fringe:after{
-  content:"";
-  position:absolute;left:20px;top:10px;
-  width:110px;height:20px;
-  border-radius:50%;
-  background:#ffffff38;
-  transform:rotate(-12deg);
+.bang-left,.bang-right{
+ position:absolute;z-index:7;top:50px;width:55px;height:105px;
+ background:linear-gradient(90deg,#583078,#bd82df,#75419c);
+}
+.bang-left{
+ left:48px;border-radius:10% 80% 50% 70%;
+ transform:rotate(9deg);
+ clip-path:polygon(0 0,100% 0,85% 100%,55% 75%,30% 100%);
+}
+.bang-right{
+ right:48px;border-radius:80% 10% 70% 50%;
+ transform:rotate(-9deg);
+ clip-path:polygon(0 0,100% 0,70% 100%,40% 75%,15% 100%);
 }
 .side{
-  position:absolute;z-index:4;top:90px;
-  width:48px;height:185px;
-  background:linear-gradient(90deg,#563078,#b47edb,#60388a);
-  border-radius:40% 30% 65% 55%;
+ position:absolute;z-index:5;top:100px;width:53px;height:205px;
+ background:linear-gradient(90deg,#583078,#c18be5 45%,#75419c 80%,#49245e);
+ border-radius:45% 35% 65% 60%;
 }
-.side.left{left:37px;transform:rotate(5deg)}
-.side.right{right:37px;transform:rotate(-5deg)}
-.hairshine{
-  position:absolute;z-index:6;top:35px;left:58px;
-  width:65px;height:13px;background:#fff8;
-  border-radius:50%;transform:rotate(-25deg);
+.side.left{left:36px;transform:rotate(5deg)}
+.side.right{right:36px;transform:rotate(-5deg)}
+.side:after{
+ content:"";position:absolute;left:10px;top:15px;width:8px;height:150px;
+ background:linear-gradient(transparent,#fff8,transparent);
+ border-radius:50%;
 }
-.hairshine2{
-  position:absolute;z-index:6;top:72px;left:25px;
-  width:12px;height:85px;background:linear-gradient(transparent,#ffffff66,transparent);
-  border-radius:50%;transform:rotate(8deg);
+.shine{
+ position:absolute;z-index:8;border-radius:50%;
+ background:linear-gradient(90deg,transparent,#fff9,transparent);
+ pointer-events:none;
 }
-.hairshine3{
-  position:absolute;z-index:6;top:85px;right:24px;
-  width:9px;height:90px;background:linear-gradient(transparent,#ffffff55,transparent);
-  border-radius:50%;transform:rotate(-7deg);
-}
+.shine.one{left:75px;top:35px;width:95px;height:13px;transform:rotate(-18deg)}
+.shine.two{left:53px;top:80px;width:12px;height:80px;transform:rotate(12deg)}
+.shine.three{right:55px;top:90px;width:10px;height:90px;transform:rotate(-10deg)}
+.shine.four{left:90px;top:160px;width:7px;height:100px;transform:rotate(7deg);opacity:.5}
+
 .eye{
-  position:absolute;top:125px;width:36px;height:43px;
-  background:linear-gradient(#fff,#f4eaff);
-  border:2px solid #754c72;border-radius:50%;
-  z-index:6;overflow:hidden;
+ position:absolute;z-index:9;top:125px;width:36px;height:43px;
+ background:white;border:2px solid #754c72;border-radius:50%;overflow:hidden;
 }
-.eye.left{left:75px}.eye.right{right:75px}
+.eye.left{left:82px}.eye.right{right:82px}
 .iris{
-  position:absolute;left:5px;top:8px;
-  width:23px;height:29px;border-radius:50%;
-  background:radial-gradient(circle at 35% 25%,white 0 12%,#b4a0ed 15%,#7655b7 65%,#3b2a65);
+ position:absolute;left:5px;top:8px;width:23px;height:29px;border-radius:50%;
+ background:radial-gradient(circle at 35% 25%,white 0 12%,#b4a0ed 15%,#7655b7 65%,#3b2a65);
 }
-.iris:after{
-  content:"";position:absolute;left:4px;top:4px;
-  width:8px;height:8px;border-radius:50%;background:white;
-}
-.lash{
-  position:absolute;top:120px;z-index:7;
-  font-size:23px;color:#503452;
-}
-.lash.left{left:73px}.lash.right{right:73px}
-.blush{
-  position:absolute;z-index:7;top:176px;
-  width:29px;height:13px;background:#f48b9c88;
-  border-radius:50%;filter:blur(3px);
-}
-.blush.left{left:58px}.blush.right{right:58px}
-.nose{
-  position:absolute;z-index:7;left:119px;top:174px;
-  width:5px;height:4px;background:#e99b9c;border-radius:50%;
-}
-.mouth{
-  position:absolute;z-index:7;left:111px;top:194px;
-  width:22px;height:12px;border-bottom:3px solid #bd667f;
-  border-radius:50%;
-}
-.neck{
-  position:absolute;z-index:2;top:218px;left:102px;
-  width:42px;height:55px;background:#ffd0c7;
-}
+.iris:after{content:"";position:absolute;left:4px;top:4px;width:8px;height:8px;border-radius:50%;background:white}
+.lash{position:absolute;z-index:10;top:119px;font-size:23px;color:#503452}
+.lash.left{left:80px}.lash.right{right:80px}
+.blush{position:absolute;z-index:8;top:176px;width:29px;height:13px;background:#f48b9c88;border-radius:50%;filter:blur(3px)}
+.blush.left{left:65px}.blush.right{right:65px}
+.nose{position:absolute;z-index:8;left:128px;top:174px;width:5px;height:4px;background:#e99b9c;border-radius:50%}
+.mouth{position:absolute;z-index:8;left:120px;top:194px;width:22px;height:12px;border-bottom:3px solid #bd667f;border-radius:50%}
 .body{
-  position:absolute;z-index:3;top:250px;left:44px;
-  width:157px;height:175px;
-  background:linear-gradient(120deg,#ff9ecb,#d98ce9);
-  border-radius:38px 38px 15px 15px;
-  clip-path:polygon(24% 0,76% 0,100% 28%,88% 100%,12% 100%,0 28%);
+ position:absolute;z-index:3;top:250px;left:49px;width:157px;height:175px;
+ background:linear-gradient(120deg,#ffb2d8,#d98ce9);
+ border-radius:38px 38px 15px 15px;
+ clip-path:polygon(24% 0,76% 0,100% 28%,88% 100%,12% 100%,0 28%);
 }
-.collar{
-  position:absolute;z-index:4;top:249px;left:94px;
-  width:58px;height:42px;
-  background:#fff2fa;
-  clip-path:polygon(0 0,50% 35%,100% 0,75% 100%,50% 70%,25% 100%);
-}
-.bow{
-  position:absolute;z-index:5;top:280px;left:109px;
-  width:28px;height:20px;
-}
-.bow:before,.bow:after{
-  content:"";position:absolute;top:0;width:15px;height:19px;
-  background:#ffe3a7;border-radius:60% 20% 60% 20%;
-}
+.collar{position:absolute;z-index:4;top:249px;left:99px;width:58px;height:42px;background:#fff2fa;clip-path:polygon(0 0,50% 35%,100% 0,75% 100%,50% 70%,25% 100%)}
+.bow{position:absolute;z-index:5;top:280px;left:114px;width:28px;height:20px}
+.bow:before,.bow:after{content:"";position:absolute;top:0;width:15px;height:19px;background:#ffe3a7;border-radius:60% 20% 60% 20%}
 .bow:before{left:0;transform:rotate(-20deg)}
 .bow:after{right:0;transform:rotate(20deg)}
-.accessory{
-  position:absolute;z-index:12;
-  cursor:grab;touch-action:none;
-  user-select:none;
-  font-size:35px;
-  filter:drop-shadow(1px 2px 2px #8a668855);
-}
-.accessory:active{cursor:grabbing}
-#accessories{position:absolute;inset:0;pointer-events:none}
-#accessories .accessory{pointer-events:auto}
-.controls{margin:8px 0}
+#accessories{position:absolute;inset:0;z-index:15;pointer-events:none}
+.accessory{position:absolute;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;font-size:35px;filter:drop-shadow(1px 2px 2px #8a668855)}
 .small{font-size:12px;color:#987da9}
-#message{min-height:25px;color:#ad69ba;font-weight:bold}
+#message{min-height:24px;color:#ad69ba;font-weight:bold}
 </style>
 </head>
 <body>
 <header>
-<h1>✨ Anime Dress-Up Studio ✨</h1>
-<div class="subtitle">Create your own cute anime character!</div>
+<h1>✨ Anime Princess Hair Studio ✨</h1>
+<p>Give your anime girl the prettiest makeover!</p>
 </header>
 
 <div class="game">
 <section class="panel">
-<h2>💇 Hair Studio</h2>
-<div class="controls">
-<button onclick="hairStyle('long')">Long</button>
-<button onclick="hairStyle('short')">Short</button>
-<button onclick="hairStyle('curly')">Curly</button>
-<button onclick="hairStyle('twin')">Twin Tails</button>
-</div>
-<p>Hair colour</p>
+<h2>💇 Hair Salon</h2>
+<button onclick="hairStyle('long')">Long waves</button>
+<button onclick="hairStyle('short')">Cute bob</button>
+<button onclick="hairStyle('curly')">Big curls</button>
+<button onclick="hairStyle('twin')">Twin tails</button>
+<button onclick="hairStyle('princess')">Princess</button>
+<p>Hair colours</p>
 <div class="swatches">
 <div class="swatch" style="background:#75419c" onclick="hair('#75419c')"></div>
 <div class="swatch" style="background:#f29ac2" onclick="hair('#f29ac2')"></div>
@@ -246,9 +176,11 @@ button:active{transform:scale(.96)}
 <div class="swatch" style="background:#dca45f" onclick="hair('#dca45f')"></div>
 <div class="swatch" style="background:#8cc8d8" onclick="hair('#8cc8d8')"></div>
 <div class="swatch" style="background:#e8e0ed" onclick="hair('#e8e0ed')"></div>
+<div class="swatch" style="background:#d96b6b" onclick="hair('#d96b6b')"></div>
+<div class="swatch" style="background:#83a56c" onclick="hair('#83a56c')"></div>
 </div>
 <hr>
-<h2>👀 Eye Colour</h2>
+<h2>👀 Eyes</h2>
 <div class="swatches">
 <div class="swatch" style="background:#7655b7" onclick="eyes('#7655b7')"></div>
 <div class="swatch" style="background:#4c9d80" onclick="eyes('#4c9d80')"></div>
@@ -260,17 +192,22 @@ button:active{transform:scale(.96)}
 
 <div class="stage" id="stage">
 <div class="floor"></div>
-<div class="character" id="character">
+<div class="character">
 <div class="hairback" id="hairback"></div>
+<div class="hair-strand strand1"></div>
+<div class="hair-strand strand2"></div>
+<div class="hair-strand strand3"></div>
+<div class="hair-strand strand4"></div>
 <div class="ear left"></div><div class="ear right"></div>
 <div class="neck"></div>
 <div class="face"></div>
 <div class="side left" id="sideL"></div>
 <div class="side right" id="sideR"></div>
 <div class="fringe" id="fringe"></div>
-<div class="hairshine"></div>
-<div class="hairshine2"></div>
-<div class="hairshine3"></div>
+<div class="bang-left" id="bangL"></div>
+<div class="bang-right" id="bangR"></div>
+<div class="shine one"></div><div class="shine two"></div>
+<div class="shine three"></div><div class="shine four"></div>
 <div class="eye left"><div class="iris" id="irisL"></div></div>
 <div class="eye right"><div class="iris" id="irisR"></div></div>
 <div class="lash left">⌒</div><div class="lash right">⌒</div>
@@ -283,7 +220,7 @@ button:active{transform:scale(.96)}
 </div>
 
 <section class="panel">
-<h2>👗 Fashion Studio</h2>
+<h2>👗 Fashion</h2>
 <p>Outfit colour</p>
 <div class="swatches">
 <div class="swatch" style="background:#ed91c5" onclick="outfit('#ed91c5')"></div>
@@ -295,12 +232,12 @@ button:active{transform:scale(.96)}
 </div>
 <hr>
 <h2>🎀 Accessories</h2>
-<button onclick="add('🎀')">🎀 Bow</button>
-<button onclick="add('🌸')">🌸 Flower</button>
-<button onclick="add('⭐')">⭐ Star</button>
-<button onclick="add('👑')">👑 Crown</button>
-<button onclick="add('💎')">💎 Gem</button>
-<button onclick="add('🦋')">🦋 Butterfly</button>
+<button onclick="add('🎀')">Bow</button>
+<button onclick="add('🌸')">Flower</button>
+<button onclick="add('⭐')">Star</button>
+<button onclick="add('👑')">Crown</button>
+<button onclick="add('💎')">Gem</button>
+<button onclick="add('🦋')">Butterfly</button>
 <p class="small">Drag accessories to move them!</p>
 <button onclick="resize(1.2)">＋ Bigger</button>
 <button onclick="resize(.8)">－ Smaller</button>
@@ -315,109 +252,111 @@ button:active{transform:scale(.96)}
 </section>
 </div>
 
-<div class="controls">
-<button onclick="randomLook()">🎲 Random Look</button>
+<button onclick="randomLook()">🎲 Random makeover</button>
 <button onclick="resetGirl()">↺ Reset</button>
-</div>
-<p id="message">✨ Your anime makeover adventure starts here! ✨</p>
+<p id="message">✨ Welcome to your anime princess salon! ✨</p>
 
 <script>
 const hairback=document.getElementById('hairback');
 const fringe=document.getElementById('fringe');
 const sideL=document.getElementById('sideL');
 const sideR=document.getElementById('sideR');
+const bangL=document.getElementById('bangL');
+const bangR=document.getElementById('bangR');
 const body=document.getElementById('body');
 const stage=document.getElementById('stage');
 const accessories=document.getElementById('accessories');
-let selected=null;
-let currentHair='#75419c';
-let currentOutfit='#ed91c5';
-let currentEye='#7655b7';
-let rotation=0;
+let selected=null,rotation=0,currentHair='#75419c';
 
 function say(t){document.getElementById('message').textContent=t}
 
 function hair(c){
  currentHair=c;
- const gradient=`linear-gradient(100deg,${c},#ffffff55 35%,${c} 65%,#38204e)`;
- [hairback,fringe,sideL,sideR].forEach(el=>el.style.background=gradient);
- say('💜 New hair colour!');
+ const g=`linear-gradient(100deg,${c},#ffffff55 35%,${c} 65%,#38204e)`;
+ [hairback,fringe,sideL,sideR,bangL,bangR].forEach(el=>el.style.background=g);
+ say('✨ Gorgeous new hair colour!');
 }
 
 function hairStyle(s){
- hairback.style.height='320px';
- sideL.style.height='185px';
- sideR.style.height='185px';
- sideL.style.width='48px';
- sideR.style.width='48px';
- fringe.style.height='100px';
- fringe.style.borderRadius='55% 55% 40% 30%';
- if(s==='short'){
-  hairback.style.height='230px';
-  sideL.style.height='115px';sideR.style.height='115px';
-  sideL.style.width='38px';sideR.style.width='38px';
-  fringe.style.height='90px';
- }
+ hairback.style.height='360px';
+ sideL.style.height='205px';sideR.style.height='205px';
+ sideL.style.width='53px';sideR.style.width='53px';
+ hairback.style.borderRadius='48% 48% 42% 42%';
+ sideL.style.borderRadius='45% 35% 65% 60%';
+ sideR.style.borderRadius='45% 35% 65% 60%';
+
  if(s==='long'){
-  hairback.style.height='350px';
+  hairback.style.height='360px';
   sideL.style.height='220px';sideR.style.height='220px';
-  fringe.style.height='105px';
+  fringe.style.height='112px';
  }
- if(s==='curly'){
-  hairback.style.height='315px';
-  hairback.style.borderRadius='45% 45% 50% 50%';
-  sideL.style.borderRadius='50%';
-  sideR.style.borderRadius='50%';
-  sideL.style.height='205px';sideR.style.height='205px';
-  fringe.style.borderRadius='50%';
- }
- if(s==='twin'){
-  hairback.style.height='300px';
-  sideL.style.height='180px';sideR.style.height='180px';
-  sideL.style.width='58px';sideR.style.width='58px';
-  sideL.style.borderRadius='50% 50% 60% 60%';
-  sideR.style.borderRadius='50% 50% 60% 60%';
+ if(s==='short'){
+  hairback.style.height='245px';
+  sideL.style.height='125px';sideR.style.height='125px';
+  sideL.style.width='43px';sideR.style.width='43px';
   fringe.style.height='100px';
  }
+ if(s==='curly'){
+  hairback.style.height='340px';
+  hairback.style.borderRadius='48%';
+  sideL.style.height='210px';sideR.style.height='210px';
+  sideL.style.borderRadius='50%';
+  sideR.style.borderRadius='50%';
+  sideL.style.width='65px';sideR.style.width='65px';
+ }
+ if(s==='twin'){
+  hairback.style.height='320px';
+  sideL.style.height='230px';sideR.style.height='230px';
+  sideL.style.width='68px';sideR.style.width='68px';
+  sideL.style.borderRadius='50% 50% 65% 65%';
+  sideR.style.borderRadius='50% 50% 65% 65%';
+  sideL.style.transform='rotate(12deg)';
+  sideR.style.transform='rotate(-12deg)';
+ }
+ if(s==='princess'){
+  hairback.style.height='385px';
+  sideL.style.height='255px';sideR.style.height='255px';
+  sideL.style.width='62px';sideR.style.width='62px';
+  sideL.style.borderRadius='45% 30% 70% 60%';
+  sideR.style.borderRadius='30% 45% 60% 70%';
+  sideL.style.transform='rotate(8deg)';
+  sideR.style.transform='rotate(-8deg)';
+  fringe.style.height='125px';
+ }
+ if(s!=='twin'&&s!=='princess'){
+  sideL.style.transform='rotate(5deg)';
+  sideR.style.transform='rotate(-5deg)';
+ }
  hair(currentHair);
- say('💇 Hairstyle changed to '+s+'!');
+ say('💇 Hairstyle: '+s+'!');
 }
 
 function eyes(c){
- currentEye=c;
  document.querySelectorAll('.iris').forEach(el=>{
   el.style.background=`radial-gradient(circle at 35% 25%,white 0 12%,${c} 20%,#38265f)`;
  });
- say('👀 Beautiful new eyes!');
+ say('👀 Eye colour changed!');
 }
-
 function outfit(c){
- currentOutfit=c;
  body.style.background=`linear-gradient(120deg,#ffffff55,${c},${c})`;
- say('👗 Outfit colour changed!');
+ say('👗 New outfit!');
 }
-
 function bg(c){stage.style.background=c}
 
 function add(symbol){
  const el=document.createElement('div');
- el.className='accessory';
- el.textContent=symbol;
- el.style.left='100px';
- el.style.top='90px';
- el.style.transform='rotate(0deg)';
+ el.className='accessory';el.textContent=symbol;
+ el.style.left='105px';el.style.top='80px';
+ el.dataset.size=35;
  accessories.appendChild(el);
- selected=el;
- makeDraggable(el);
- say('🎀 Accessory added! Drag it wherever you like.');
+ selected=el;makeDraggable(el);
+ say('🎀 Drag your new accessory wherever you like!');
 }
-
 function makeDraggable(el){
  let dragging=false,dx=0,dy=0;
  el.addEventListener('pointerdown',e=>{
   dragging=true;selected=el;
   const r=el.getBoundingClientRect();
-  const p=accessories.getBoundingClientRect();
   dx=e.clientX-r.left;dy=e.clientY-r.top;
   el.setPointerCapture(e.pointerId);
  });
@@ -429,57 +368,44 @@ function makeDraggable(el){
  });
  el.addEventListener('pointerup',()=>dragging=false);
  el.addEventListener('pointercancel',()=>dragging=false);
- el.addEventListener('click',()=>selected=el);
 }
-
 function resize(f){
- if(!selected){say('Choose an accessory first!');return}
- const size=parseFloat(selected.dataset.size||35)*f;
- selected.dataset.size=size;
- selected.style.fontSize=size+'px';
+ if(!selected){say('Select an accessory first!');return}
+ const size=Number(selected.dataset.size||35)*f;
+ selected.dataset.size=size;selected.style.fontSize=size+'px';
 }
 function rotate(){
- if(!selected){say('Choose an accessory first!');return}
- rotation+=25;
- selected.style.transform=`rotate(${rotation}deg)`;
+ if(!selected){say('Select an accessory first!');return}
+ rotation+=25;selected.style.transform=`rotate(${rotation}deg)`;
 }
 function removeAccessory(){
  if(selected){selected.remove();selected=null;say('Accessory removed!')}
- else say('Choose an accessory first!');
+ else say('Select an accessory first!');
 }
-
 function randomLook(){
- const hairs=['#75419c','#f29ac2','#302a55','#dca45f','#8cc8d8'];
- const eyesList=['#7655b7','#4c9d80','#579bd5','#b66b46','#d96d9d'];
+ const colours=['#75419c','#f29ac2','#302a55','#dca45f','#8cc8d8','#d96b6b'];
+ const eyeColours=['#7655b7','#4c9d80','#579bd5','#b66b46','#d96d9d'];
  const clothes=['#ed91c5','#9a8be8','#8bc9bd','#f2b56c','#6e8fd2'];
- hair(hairs[Math.floor(Math.random()*hairs.length)]);
- hairStyle(['long','short','curly','twin'][Math.floor(Math.random()*4)]);
- eyes(eyesList[Math.floor(Math.random()*eyesList.length)]);
+ hair(colours[Math.floor(Math.random()*colours.length)]);
+ hairStyle(['long','short','curly','twin','princess'][Math.floor(Math.random()*5)]);
+ eyes(eyeColours[Math.floor(Math.random()*eyeColours.length)]);
  outfit(clothes[Math.floor(Math.random()*clothes.length)]);
- accessories.innerHTML='';
- selected=null;
+ accessories.innerHTML='';selected=null;
  ['🎀','🌸','⭐'].forEach((a,i)=>{
   const el=document.createElement('div');
   el.className='accessory';el.textContent=a;
   el.style.left=(35+i*65)+'px';el.style.top=(20+i*15)+'px';
-  accessories.appendChild(el);makeDraggable(el);
+  el.dataset.size=35;accessories.appendChild(el);makeDraggable(el);
  });
- say('✨ A brand new random look!');
+ say('✨ Surprise princess makeover!');
 }
-
 function resetGirl(){
- hair('#75419c');
- hairStyle('long');
- eyes('#7655b7');
- outfit('#ed91c5');
- bg('linear-gradient(#d9c9ff,#fff0fa)');
- accessories.innerHTML='';
- selected=null;rotation=0;
- say('💗 Your character has been reset!');
+ hair('#75419c');hairStyle('long');eyes('#7655b7');
+ outfit('#ed91c5');bg('linear-gradient(#d9c9ff,#fff0fa)');
+ accessories.innerHTML='';selected=null;rotation=0;
+ say('💗 Back to the original look!');
 }
-
 hair('#75419c');
-outfit('#ed91c5');
 </script>
 </body>
 </html>
