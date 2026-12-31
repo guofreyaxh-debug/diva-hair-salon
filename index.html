@@ -3,161 +3,273 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anime Dress-Up Studio 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pretty Anime Dress Up Studio 💗</title>
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:'Trebuchet MS',Arial,sans-serif;
  text-align:center;
- color:#75466f;
- background:linear-gradient(135deg,#ffe0ef,#dcd9ff);
+ color:#80517c;
+ background:linear-gradient(135deg,#ffe0f0,#dedaff);
 }
-h1{color:#c34c9b;margin:18px 0 5px}
+
+h1{
+ color:#d15ba9;
+ margin:18px 0 5px;
+ text-shadow:2px 2px white;
+}
+
 .game{
- max-width:1050px;
+ max-width:1100px;
  margin:auto;
  padding:12px;
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:15px;
+ gap:16px;
 }
+
 .panel{
  background:#fff9fd;
  border:3px solid #efb5db;
- border-radius:20px;
+ border-radius:22px;
  padding:15px;
+ box-shadow:0 8px 20px #a96b9a20;
 }
+
 .stage{
- height:540px;
- background:linear-gradient(160deg,#fce0f2,#d9e5ff);
- border-radius:16px;
+ height:570px;
+ background:
+ radial-gradient(circle at 15% 20%,white 0 3px,transparent 4px),
+ radial-gradient(circle at 80% 30%,white 0 4px,transparent 5px),
+ radial-gradient(circle at 25% 75%,white 0 3px,transparent 4px),
+ linear-gradient(145deg,#ffd9ef,#d9d8ff,#d5f3ff);
+ border-radius:18px;
  display:flex;
  align-items:center;
  justify-content:center;
  overflow:hidden;
 }
+
 .girl{
  width:280px;
- height:470px;
+ height:500px;
  position:relative;
 }
+
 .hairback{
  position:absolute;
- width:210px;height:290px;
- left:35px;top:35px;
- background:#7042a0;
+ width:220px;
+ height:315px;
+ left:30px;
+ top:30px;
+ background:linear-gradient(110deg,#482879,#b58ae9,#673a9d);
  border-radius:48% 48% 35% 35%;
+ box-shadow:5px 8px 15px #69418a55;
  z-index:1;
 }
+
 .hairside{
  position:absolute;
- width:65px;height:230px;
- background:#7042a0;
+ width:70px;
+ height:250px;
  top:145px;
- border-radius:40%;
+ background:linear-gradient(90deg,#673a9d,#b58ae9,#7042a0);
+ border-radius:45%;
  z-index:4;
 }
-.hairside.left{left:35px}
-.hairside.right{right:35px}
+
+.hairside.left{left:30px}
+.hairside.right{right:30px}
+
+.neck{
+ position:absolute;
+ width:58px;
+ height:65px;
+ top:240px;
+ left:111px;
+ background:#ffcfb5;
+ z-index:2;
+}
+
 .face{
  position:absolute;
- width:155px;height:190px;
- left:62px;top:75px;
- background:#ffcfb5;
- border:3px solid #b77b78;
- border-radius:45% 45% 48% 48%;
+ width:160px;
+ height:195px;
+ left:60px;
+ top:76px;
+ background:linear-gradient(135deg,#ffe0ce,#ffc5b8);
+ border:2px solid #d79a92;
+ border-radius:46% 46% 49% 49%;
+ box-shadow:inset -8px -5px 15px #e9a99a55;
  z-index:3;
 }
+
 .fringe{
  position:absolute;
- width:160px;height:85px;
- left:60px;top:62px;
- background:#7042a0;
+ width:165px;
+ height:95px;
+ left:58px;
+ top:60px;
+ background:linear-gradient(120deg,#b58ae9,#7546b4,#4e2b82);
  border-radius:55% 50% 40% 25%;
+ filter:drop-shadow(2px 3px 2px #563278);
  z-index:5;
  clip-path:polygon(0 0,100% 0,100% 70%,85% 100%,72% 65%,60% 95%,48% 65%,35% 100%,22% 65%,10% 90%);
 }
+
 .eye{
  position:absolute;
  top:165px;
- width:32px;height:42px;
- background:linear-gradient(#5541a5,#b5a5ff);
- border:3px solid #553d59;
+ width:37px;
+ height:46px;
+ background:radial-gradient(circle at 50% 70%,#d8c5ff,#9471e9 55%,#413078);
+ border:3px solid #493263;
  border-radius:50%;
+ box-shadow:0 2px 5px #65428a;
  z-index:6;
 }
+
+.eye:before{
+ content:"";
+ position:absolute;
+ width:14px;
+ height:17px;
+ background:white;
+ border-radius:50%;
+ top:5px;
+ left:5px;
+}
+
 .eye:after{
  content:"";
  position:absolute;
- width:10px;height:13px;
+ width:7px;
+ height:8px;
  background:white;
  border-radius:50%;
- top:5px;left:5px;
+ bottom:7px;
+ right:5px;
 }
-.eye.left{left:88px}
-.eye.right{right:88px}
+
+.eye.left{left:87px}
+.eye.right{right:87px}
+
+.lash{
+ position:absolute;
+ top:158px;
+ width:42px;
+ height:8px;
+ border-top:3px solid #493263;
+ border-radius:50%;
+ z-index:7;
+}
+
+.lash.left{left:84px}
+.lash.right{right:84px}
+
 .blush{
  position:absolute;
- top:210px;
- width:30px;height:12px;
- background:#f58d9e;
- opacity:.65;
+ top:215px;
+ width:34px;
+ height:15px;
+ background:#f47caa;
+ filter:blur(2px);
+ opacity:.8;
  border-radius:50%;
  z-index:6;
 }
-.blush.left{left:70px}
-.blush.right{right:70px}
+
+.blush.left{left:67px}
+.blush.right{right:67px}
+
+.nose{
+ position:absolute;
+ top:207px;
+ left:136px;
+ width:9px;
+ height:12px;
+ border-right:2px solid #dc9c8d;
+ border-radius:50%;
+ z-index:7;
+}
+
 .mouth{
  position:absolute;
- top:226px;left:125px;
- width:24px;height:13px;
+ top:230px;
+ left:126px;
+ width:27px;
+ height:13px;
  border-bottom:3px solid #a94f69;
  border-radius:50%;
  z-index:7;
 }
-.neck{
- position:absolute;
- width:55px;height:65px;
- top:235px;left:112px;
- background:#ffcfb5;
- z-index:2;
-}
+
 .body{
  position:absolute;
- width:180px;height:150px;
- left:50px;top:270px;
- background:#ff91c9;
+ width:190px;
+ height:160px;
+ left:45px;
+ top:275px;
+ background:linear-gradient(135deg,#ffb4dc,#e779b8);
  border:3px solid #b66b9d;
  border-radius:65px 65px 15px 15px;
+ box-shadow:inset 0 5px 10px #ffffff55;
  z-index:2;
 }
+
 .collar{
  position:absolute;
- top:270px;left:92px;
- width:95px;height:60px;
- background:#fff;
+ top:276px;
+ left:88px;
+ width:105px;
+ height:65px;
+ background:linear-gradient(135deg,white,#dce8ff);
  clip-path:polygon(0 0,50% 40%,100% 0,75% 100%,50% 65%,25% 100%);
+ filter:drop-shadow(1px 2px 2px #9e79bb);
  z-index:8;
 }
+
 .bow{
  position:absolute;
- top:305px;left:117px;
- font-size:35px;
+ top:310px;
+ left:117px;
+ font-size:39px;
+ filter:drop-shadow(1px 3px 3px #b75a9b);
  z-index:9;
 }
+
+.hairshine{
+ position:absolute;
+ width:16px;
+ height:95px;
+ top:85px;
+ left:65px;
+ background:#ffffff66;
+ border-radius:50%;
+ transform:rotate(20deg);
+ z-index:6;
+ pointer-events:none;
+}
+
 .accessory{
  position:absolute;
  z-index:12;
- top:40px;left:120px;
+ top:40px;
+ left:120px;
  font-size:40px;
  cursor:grab;
  user-select:none;
  touch-action:none;
  white-space:nowrap;
+ transform-origin:center;
 }
-.accessory.selected{outline:2px dashed #d64a9e}
+
+.accessory:active{cursor:grabbing}
+.accessory.selected{outline:2px dashed #d64a9e;border-radius:8px}
+
 button{
  border:0;
  background:#e98bc3;
@@ -167,56 +279,82 @@ button{
  margin:4px;
  font-weight:bold;
  cursor:pointer;
+ transition:.15s;
 }
-button:hover{background:#c95a9d}
+
+button:hover{
+ background:#c95a9d;
+ transform:scale(1.04);
+}
+
 .section{
  background:#ffeff8;
  border-radius:13px;
  padding:10px;
  margin:12px 0;
 }
-input[type=range]{width:90%;accent-color:#d34d9e}
-#message{min-height:22px;font-weight:bold}
+
+input[type=range]{
+ width:90%;
+ accent-color:#d34d9e;
+}
+
+#message{min-height:24px;font-weight:bold}
+
 @media(max-width:720px){
  .game{grid-template-columns:1fr}
+ .stage{height:540px}
 }
 </style>
 </head>
 <body>
 
-<h1>💗 Anime Dress-Up Studio 💗</h1>
-<p>Design your dream anime girl!</p>
+<h1>💗 Pretty Anime Dress-Up Studio 💗</h1>
+<p>Create your own beautiful anime character!</p>
 
 <div class="game">
+
 <div class="panel">
 <h2>✨ Your Anime Girl ✨</h2>
+
 <div class="stage" id="stage">
 <div class="girl" id="girl">
+
 <div class="hairback" id="hairback"></div>
 <div class="hairside left" id="sideL"></div>
 <div class="hairside right" id="sideR"></div>
 <div class="neck"></div>
 <div class="face"></div>
 <div class="fringe" id="fringe"></div>
+<div class="hairshine"></div>
+
 <div class="eye left" id="eyeL"></div>
 <div class="eye right" id="eyeR"></div>
+<div class="lash left"></div>
+<div class="lash right"></div>
 <div class="blush left"></div>
 <div class="blush right"></div>
+<div class="nose"></div>
 <div class="mouth"></div>
+
 <div class="body" id="body"></div>
-<div class="collar" id="collar"></div>
+<div class="collar"></div>
 <div class="bow" id="bow">🎀</div>
+
 <div class="accessory" id="accessory"></div>
+
 </div>
 </div>
-<p id="message">Let's make a beautiful anime character!</p>
+
+<p id="message">Welcome to your anime fashion studio! 💕</p>
 <h3>⭐ Style points: <span id="points">0</span></h3>
 <button onclick="randomLook()">🎲 Random Look</button>
 <button onclick="resetGirl()">🔄 Reset</button>
 </div>
 
 <div class="panel">
-<h2>💇 Hairstyles</h2>
+
+<h2>💇 Hair Colours</h2>
 <div class="section">
 <button onclick="hair('#7042a0')">💜 Purple</button>
 <button onclick="hair('#4b302b')">🤎 Brown</button>
@@ -226,23 +364,25 @@ input[type=range]{width:90%;accent-color:#d34d9e}
 <button onclick="hair('#64c9d7')">🩵 Aqua</button>
 <button onclick="hair('#e87554')">🧡 Ginger</button>
 <button onclick="hair('#8ebc72')">💚 Green</button>
+<button onclick="hair('#ffffff')">🤍 Silver</button>
 </div>
 
+<h2>💇 Hairstyles</h2>
 <div class="section">
-<h3>Hair Styles</h3>
 <button onclick="hairstyle('long')">Long Hair</button>
 <button onclick="hairstyle('short')">Short Hair</button>
 <button onclick="hairstyle('curly')">Curly Hair</button>
 <button onclick="hairstyle('twin')">Twin Tails</button>
 </div>
 
-<h2>👀 Anime Eyes</h2>
+<h2>👀 Eye Colours</h2>
 <div class="section">
 <button onclick="eyes('#5541a5')">💜 Purple</button>
 <button onclick="eyes('#438bd5')">💙 Blue</button>
 <button onclick="eyes('#45a879')">💚 Green</button>
 <button onclick="eyes('#7a4b30')">🤎 Brown</button>
 <button onclick="eyes('#df70a9')">💗 Pink</button>
+<button onclick="eyes('#48bfc2')">🩵 Aqua</button>
 </div>
 
 <h2>👗 Outfits</h2>
@@ -268,15 +408,21 @@ input[type=range]{width:90%;accent-color:#d34d9e}
 <button onclick="add('🐱')">Cat Ears</button>
 <button onclick="add('✨')">Sparkles</button>
 <button onclick="add('🌷')">Tulip</button>
+<button onclick="add('🩷')">Heart</button>
+<button onclick="add('🧸')">Teddy</button>
 </div>
 
 <div class="section">
-<h3>Accessory Size</h3>
+<h3>📏 Accessory Size</h3>
 <input id="size" type="range" min="15" max="110" value="40"
 oninput="resizeItem(this.value)">
-<h3>Rotation</h3>
+<p id="sizeText">40 px</p>
+
+<h3>🔄 Rotation</h3>
 <input id="rotation" type="range" min="-180" max="180" value="0"
 oninput="rotateItem(this.value)">
+<p id="rotationText">0°</p>
+
 <button onclick="removeItem()">🗑️ Remove</button>
 </div>
 
@@ -286,7 +432,9 @@ oninput="rotateItem(this.value)">
 <button onclick="bg('#d9e5ff')">🩵 Blue</button>
 <button onclick="bg('#e7d8ff')">💜 Purple</button>
 <button onclick="bg('#fff0c9')">🌼 Yellow</button>
+<button onclick="bg('#d7f4e7')">🍀 Mint</button>
 </div>
+
 </div>
 </div>
 
@@ -299,52 +447,68 @@ const sideR=document.getElementById('sideR');
 const body=document.getElementById('body');
 const accessory=document.getElementById('accessory');
 const stage=document.getElementById('stage');
-let points=0,dragging=false,dx=0,dy=0;
+
+let points=0;
+let dragging=false;
+let dx=0,dy=0;
 
 function say(t){
  document.getElementById('message').textContent=t;
 }
+
 function score(){
  points++;
  document.getElementById('points').textContent=points;
 }
+
 function hair(c){
- [hairback,fringe,sideL,sideR].forEach(x=>x.style.background=c);
- say('✨ New hair colour!');
+ [hairback,fringe,sideL,sideR].forEach(x=>{
+  x.style.background='linear-gradient(110deg,'+c+',#ffffff88,'+c+')';
+ });
+ say('✨ Your girl has gorgeous new hair!');
  score();
 }
+
 function clothes(c){
- body.style.background=c;
+ body.style.background='linear-gradient(135deg,'+c+',#ffffff88)';
  say('👗 Outfit changed!');
  score();
 }
+
 function eyes(c){
- document.getElementById('eyeL').style.background=c;
- document.getElementById('eyeR').style.background=c;
- say('👀 Beautiful anime eyes!');
+ document.getElementById('eyeL').style.background=
+ 'radial-gradient(circle at 50% 70%,white,'+c+' 55%,#29203d)';
+ document.getElementById('eyeR').style.background=
+ 'radial-gradient(circle at 50% 70%,white,'+c+' 55%,#29203d)';
+ say('👀 Beautiful sparkling eyes!');
  score();
 }
+
 function hairstyle(s){
  if(s==='long'){
-  hairback.style.height='290px';
-  sideL.style.height=sideR.style.height='230px';
-  sideL.style.width=sideR.style.width='65px';
+  hairback.style.height='315px';
+  sideL.style.height=sideR.style.height='250px';
+  sideL.style.width=sideR.style.width='70px';
+  sideL.style.borderRadius=sideR.style.borderRadius='45%';
  }else if(s==='short'){
   hairback.style.height='190px';
   sideL.style.height=sideR.style.height='140px';
+  sideL.style.width=sideR.style.width='55px';
  }else if(s==='curly'){
-  hairback.style.borderRadius='45% 45% 50% 50%';
+  hairback.style.height='280px';
+  hairback.style.borderRadius='45%';
   sideL.style.borderRadius=sideR.style.borderRadius='50%';
-  sideL.style.width=sideR.style.width='75px';
+  sideL.style.width=sideR.style.width='80px';
  }else{
   hairback.style.height='230px';
   sideL.style.height=sideR.style.height='210px';
   sideL.style.width=sideR.style.width='75px';
   sideL.style.borderRadius=sideR.style.borderRadius='50%';
  }
- say('💇 Hairstyle updated!');
+ say('💇 New hairstyle!');
  score();
 }
+
 function add(item){
  accessory.textContent=item;
  accessory.style.left='120px';
@@ -352,72 +516,103 @@ function add(item){
  accessory.style.fontSize='40px';
  accessory.style.transform='rotate(0deg)';
  accessory.classList.add('selected');
+
  document.getElementById('size').value=40;
  document.getElementById('rotation').value=0;
- say('🎀 Drag your accessory around!');
+ document.getElementById('sizeText').textContent='40 px';
+ document.getElementById('rotationText').textContent='0°';
+
+ say('🎀 Drag your accessory wherever you like!');
  score();
 }
+
 function resizeItem(v){
  accessory.style.fontSize=v+'px';
+ document.getElementById('sizeText').textContent=v+' px';
 }
+
 function rotateItem(v){
  accessory.style.transform='rotate('+v+'deg)';
+ document.getElementById('rotationText').textContent=v+'°';
 }
+
 function removeItem(){
  accessory.textContent='';
  accessory.classList.remove('selected');
  say('Accessory removed!');
 }
-function bg(c){
- stage.style.background=c;
- score();
-}
+
 accessory.addEventListener('pointerdown',e=>{
  if(!accessory.textContent)return;
  e.preventDefault();
  e.stopPropagation();
+
  dragging=true;
  const r=accessory.getBoundingClientRect();
  dx=e.clientX-r.left;
  dy=e.clientY-r.top;
  accessory.setPointerCapture(e.pointerId);
 });
+
 accessory.addEventListener('pointermove',e=>{
  if(!dragging)return;
+
  const r=girl.getBoundingClientRect();
  let x=e.clientX-r.left-dx;
  let y=e.clientY-r.top-dy;
+
  x=Math.max(0,Math.min(x,girl.clientWidth-accessory.offsetWidth));
  y=Math.max(0,Math.min(y,girl.clientHeight-accessory.offsetHeight));
+
  accessory.style.left=x+'px';
  accessory.style.top=y+'px';
 });
+
 function stop(){dragging=false}
 accessory.addEventListener('pointerup',stop);
 accessory.addEventListener('pointercancel',stop);
 accessory.addEventListener('lostpointercapture',stop);
 
+function bg(c){
+ stage.style.background=c;
+ score();
+}
+
 function randomLook(){
  const colours=['#7042a0','#4b302b','#171522','#f3c75b','#f18abf','#64c9d7'];
  const outfits=['#ff91c9','#9582e9','#76c9e8','#f5d66e','#a0d6a2'];
+
  hair(colours[Math.floor(Math.random()*colours.length)]);
  clothes(outfits[Math.floor(Math.random()*outfits.length)]);
  hairstyle(['long','short','curly','twin'][Math.floor(Math.random()*4)]);
  say('🎉 Surprise! Your new anime look is ready!');
 }
+
 function resetGirl(){
  points=0;
  document.getElementById('points').textContent=0;
- hair('#7042a0');
- clothes('#ff91c9');
+
+ [hairback,fringe,sideL,sideR].forEach(x=>{
+  x.style.background='linear-gradient(110deg,#7042a0,#b58ae9,#7042a0)';
+ });
+
+ hairback.style.height='315px';
+ sideL.style.height=sideR.style.height='250px';
+ sideL.style.width=sideR.style.width='70px';
+
+ body.style.background='linear-gradient(135deg,#ffb4dc,#e779b8)';
+
  eyes('#5541a5');
- hairstyle('long');
  removeItem();
- stage.style.background='linear-gradient(160deg,#fce0f2,#d9e5ff)';
+
+ stage.style.background=
+ 'linear-gradient(145deg,#ffd9ef,#d9d8ff,#d5f3ff)';
+
  say('💗 Your anime girl is ready for a new look!');
  points=0;
  document.getElementById('points').textContent=0;
 }
 </script>
+
 </body>
 </html>
